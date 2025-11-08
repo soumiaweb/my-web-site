@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Soumia Ziani World — عالم سومي</title>
+<meta name="description" content="Soumia Ziani World — عالم هادئ يجمع بين البحر، الخيول، الورود، والبيوت الخشبية. خواطر، مشاريع، ومعرض صور راقي." />
+<meta name="keywords" content="Soumia, Soumia Ziani, طبيعة, حصان, بحر, خواطر, معرض صور, بيوت خشبية" />
+<meta name="author" content="Soumia Ziani" />
+<meta name="robots" content="index, follow" />
+<!-- Open Graph -->
+<meta property="og:title" content="Soumia Ziani World — عالم سومي" />
+<meta property="og:description" content="عالم هادئ يجمع بين البحر، الخيول، الورود، والخواطر." />
+<meta property="og:image" content="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=1200&auto=format&fit=crop" />
+<meta property="og:type" content="website" />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@type": "Person",
+"name": "Soumia Ziani",
+"url": "https://example.com/",
+"sameAs": [],
+"description": "عاشقة للطبيعة والخيول تقوم بمشاركة خواطرها وصورها وأفكارها البسيطة."
+}
+</script>
+
+<style>
+:root{
+--maxw:1100px;
+--accent:#2f6b44;
+--accent-2:#6aa3a0;
+--muted:#5e6b63;
+--warm:#efe7da;
+--card:#ffffff;
+--glass: rgba(255,255,255,0.74);
+--radius:14px;
+--shadow: 0 18px 50px rgba(12,30,12,0.07);
+--bg-image: url('https://images.unsplash.com/photo-1502082553048-f009c37129b9?q=80&w=1600&auto=format&fit=crop'); /* بحر */
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+margin:0;
+font-family:'Cairo',sans-serif;
+background: linear-gradient(180deg,#f7faf6,#eef7ef 60%);
+color:#1f382d;
+-webkit-font-smoothing:antialiased;
+padding:26px;
+display:flex;
+justify-content:center;
+}
+
+.wrap{max-width:var(--maxw);width:100%;margin:0 auto}
+header{
+display:flex;gap:18px;align-items:center;padding:18px;border-radius:14px;background:linear-gradient(180deg,var(--card),#fbfffb);
+box-shadow:var(--shadow);margin-bottom:14px;border:1px solid rgba(45,80,58,0.03);
+}
+
+.avatar{width:120px;height:120px;border-radius:16px;overflow:hidden;border:2px solid rgba(40,80,60,0.06);flex-shrink:0;background:var(--glass);display:flex;align-items:center;justify-content:center}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+
+.title{flex:1}
+.title h1{margin:0;font-family:'Playfair Display',serif;color:var(--accent);font-size:26px}
+.title p{margin:6px 0 0;color:var(--muted);font-size:14px}
+
+nav.top{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
+nav.top a{padding:8px 12px;border-radius:999px;text-decoration:none;color:var(--accent);border:1px solid rgba(47,107,68,0.06);font-weight:600}
+nav.top a.active, nav.top a:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+/* hero */
+.hero-bg{border-radius:18px;overflow:hidden;background-image:var(--bg-image);background-size:cover;background-position:center;height:380px;position:relative;box-shadow:var(--shadow);border:1px solid rgba(34,70,50,0.06)}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(180deg, rgba(20,40,30,0.06), rgba(255,255,255,0.06));display:flex;align-items:flex-end;padding:22px}
+.hero-card{max-width:760px;background:linear-gradient(180deg, rgba(255,255,255,0.86), rgba(255,255,255,0.74));padding:16px;border-radius:12px;border:1px solid rgba(45,80,58,0.04)}
+.hero-card h2{margin:0;font-family:'Playfair Display',serif;color:var(--accent);font-size:22px}
+.hero-card p{margin:8px 0 0;color:var(--muted)}
+
+/* layout */
+.cols{display:grid;grid-template-columns:1fr 360px;gap:18px;align-items:start;margin-top:18px}
+.card{background:var(--card);padding:18px;border-radius:12px;box-shadow:var(--shadow);border:1px solid rgba(45,80,58,0.03)}
+.intro h2{margin:0;font-size:20px;color:var(--accent)}
+.intro p.lead{margin:8px 0 0;color:var(--muted);font-size:15px}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.tag{background:var(--warm);padding:6px 10px;border-radius:999px;font-size:13px;color:var(--accent-2);font-weight:600}
+
+/* mini gallery */
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.gallery figure{margin:0;border-radius:10px;overflow:hidden;border:1px solid #eef6ef;background:#fff}
+.gallery img{width:100%;height:120px;object-fit:cover;display:block;cursor:pointer}
+.caption{padding:10px;background:linear-gradient(180deg,#fff,#fbfffb);font-size:13px;color:var(--muted);text-align:right}
+
+/* posts */
+.posts{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.post{display:flex;gap:12px;align-items:flex-start}
+.post img{width:120px;height:86px;object-fit:cover;border-radius:8px;border:1px solid #eef6ee}
+.post h3{margin:0;font-size:16px;color:var(--accent)}
+.post p{margin:6px 0 0;color:var(--muted);font-size:14px}
+
+/* full sections */
+section.full{margin-top:18px;padding:18px;background:linear-gradient(180deg,#fff,#fbfffb);border-radius:12px;border:1px solid #eef6ef}
+.section-title{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.section-title h2{margin:0;color:var(--accent)}
+.projects-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:12px}
+.project-card{border-radius:12px;overflow:hidden;border:1px solid #eef6ee;background:#fff}
+.project-card img{width:100%;height:220px;object-fit:cover}
+.project-card .body{padding:12px}
+
+.big-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.big-gallery figure{border-radius:12px;overflow:hidden;background:#fff;border:1px solid #eef6ee}
+.big-gallery img{width:100%;height:220px;object-fit:cover;display:block;cursor:pointer}
+.img-poem{padding:10px;background:linear-gradient(180deg,#fff,#fbfffb);text-align:right;color:var(--muted);font-size:14px}
+
+/* thoughts */
+.thought{padding:12px;border-radius:10px;background:linear-gradient(180deg,#fbfffb,#fff);border:1px solid #f0f6f0;margin-top:10px;color:var(--muted);font-style:italic}
+
+/* contact */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+input,textarea{padding:10px;border-radius:8px;border:1px solid #e6efe6;background:#fbfffb;font-family:'Cairo',sans-serif}
+textarea{min-height:140px;resize:vertical}
+.btn{display:inline-block;padding:10px 14px;border-radius:10px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700}
+
+/* footer */
+footer{margin-top:18px;text-align:center;color:var(--muted);font-size:14px;padding:18px}
+
+/* lightbox */
+.lightbox{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(4,6,4,0.66);z-index:999}
+.lightbox img{max-width:92%;max-height:86%;border-radius:12px;box-shadow:0 24px 60px rgba(0,0,0,0.6)}
+.close-x{position:absolute;top:18px;left:18px;color:#fff;font-size:26px;cursor:pointer}
+
+/* small screens */
+@media(max-width:980px){
+.cols{grid-template-columns:1fr}
+.big-gallery{grid-template-columns:repeat(2,1fr)}
+.projects-grid{grid-template-columns:1fr}
+.contact-grid{grid-template-columns:1fr}
+.gallery{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:420px){
+header{flex-direction:column;gap:12px;align-items:flex-start}
+.avatar{width:84px;height:84px}
+}
+</style>
+</head>
+س<body>
+<div class="wrap">
+
+<!-- Header -->
+<header>
+<div class="avatar" title="Soumia">
+<!-- صورة رمزية: فتاة محجبة مع حصان (يمكن استبدال لاحقًا) -->
+<img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=800&auto=format&fit=crop" alt="فتاة محجبة مع حصان">
+</div>
+
+<div class="title">
+<h1>Soumia Ziani World</h1>
+<p>عالم يتنفس المطر، رائحة الخشب، وصهيل الأحصنة — خواطر وصور تهمس بالهدوء.</p>
+
+<nav class="top" aria-label="روابط الموقع">
+<a class="active" href="#home" onclick="goTo(event,'home')">الرئيسية</a>
+<a href="#projects" onclick="goTo(event,'projects')">مشاريعي</a>
+<a href="#gallery" onclick="goTo(event,'gallery')">معرضي</a>
+<a href="#thoughts" onclick="goTo(event,'thoughts')">خواطري</a>
+<a href="#contact" onclick="goTo(event,'contact')">تواصل</a>
+</nav>
+</div>
+</header>
+
+<!-- Hero -->
+<div id="home" class="hero-bg" role="img" aria-label="شاطئ وبيت خشبي">
+<div class="hero-overlay">
+<div class="hero-card">
+<h2>مرحبًا بك في عالمي</h2>
+<p>قطرات المطر، سر الحصان، وصفحة بيت خشبي — هنا أكتب وأشارك ما يخفت ضجيج الدنيا ويزيد القلب هدوءًا.</p>
+</div>
+</div>
+</div>
+
+<!-- Columns -->
+<div class="cols">
+
+<!-- main column -->
+<div>
+<div class="card intro">
+<h2>من أنا</h2>
+<p class="lead">أنا <strong>سمية زياني</strong> — عاشقة للطبيعة، الورود، وصهيل الأحصنة. أبحث عن الهدوء في حركات صغيرة: قطرة مطر، موجة تمر على رمل الشاطئ، أو لحظة صمت بين اثنين من الأشجار.</p>
+
+<div class="tags" aria-hidden>
+<span class="tag">الورود</span>
+<span class="tag">الخيل</span>
+<span class="tag">الشاطئ والمطر</span>
+<span class="tag">البيوت الخشبية</span>
+</div>
+</div>
+
+<!-- selected posts -->
+<div class="card" style="margin-top:14px">
+<h2>اختيارات مختارة</h2>
+<div class="posts">
+<article class="post">
+<img src="https://images.unsplash.com/photo-1508609349937-5ec4ae374ebf?q=80&w=800&auto=format&fit=crop" alt="مطر">
+<div>
+<h3>قطرات تحكي</h3>
+<p>حين يهمس المطر على سقف الخشب، تتفتح نافذة في القلب تسمح بالضوء الداخلي أن ينزلق برفق.</p>
+</div>
+</article>
+
+<article class="post">
+<img src="https://images.unsplash.com/photo-1504215680853-026ed2a45def?q=80&w=800&auto=format&fit=crop" alt="حصان">
+<div>
+<h3>صهيل وحرية</h3>
+<p>الحصان يعلمني الصدق في الحركة: خطوة لا تعدم رحمة، ونظرة لا تخون.</p>
+</div>
+</article>
+</div>
+</div>
+
+<!-- Projects -->
+<section id="projects" class="full">
+<div class="section-title"><h2>مشاريعي</h2></div>
+<p style="color:var(--muted);margin-top:8px">أفكار بسيطة قريبة من الطبيعة — تحت كل مشروع بيت شعر أو وصف رقيق.</p>
+
+<div class="projects-grid">
+<div class="project-card">
+<img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=1200&auto=format&fit=crop" alt="بطاقات ورد">
+<div class="body">
+<h3 style="margin:0;color:var(--accent)">بطاقات ورد وخواطر</h3>
+<p style="margin:8px 0 0;color:var(--muted)"><em>“زهرة وبيت كلمة — مهابة صغيرة لكل قلب.”</em></p>
+</div>
+</div>
+
+<div class="project-card">
+<img src="https://images.unsplash.com/photo-1499346030926-9a72daac6c63?q=80&w=1200&auto=format&fit=crop" alt="دليل">
+<div class="body">
+<h3 style="margin:0;color:var(--accent)">دليل العناية بالحصان</h3>
+<p style="margin:8px 0 0;color:var(--muted)"><em>“اصغِ لصوت الحصان، فهو مرآة لروح الأرض.”</em></p>
+</div>
+</div>
+
+<div class="project-card">
+<img src="https://images.unsplash.com/photo-1526406915899-4a5b3e1b5d0b?q=80&w=1200&auto=format&fit=crop" alt="بيت خشبي">
+<div class="body">
+<h3 style="margin:0;color:var(--accent)">زاوية خشبية صغيرة</h3>
+<p style="margin:8px 0 0;color:var(--muted)"><em>“شرفة، فنجان، صفقة هدوء مع البحر.”</em></p>
+</div>
+</div>
+
+<div class="project-card">
+<img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1200&auto=format&fit=crop" alt="صيد">
+<div class="body">
+<h3 style="margin:0;color:var(--accent)">صيد هادئ</h3>
+<p style="margin:8px 0 0;color:var(--muted)"><em>“صمت البحر يعلمني كيف أصغي للنفحات الصغيرة.”</em></p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Gallery -->
+<section id="gallery" class="full" style="margin-top:14px">
+<div class="section-title"><h2>معرضي</h2></div>
+<p style="color:var(--muted);margin-top:8px">كل صورة حكاية قصيرة — تحت كل صورة بيت شعر أو وصف ساحر.</p>
+
+<div class="big-gallery">
+<figure>
+<img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=1200&auto=format&fit=crop" alt="بيت خشبي" onclick="openLight(this.src)">
+<figcaption class="img-poem">بيت خشبي على شاطئ هادئ — حيث يعود القلب ليصغي لنسمات البحر.</figcaption>
+</figure>
+
+<figure>
+<img src="https://images.unsplash.com/photo-1504215680853-026ed2a45def?q=80&w=1200&auto=format&fit=crop" alt="حصان اسود" onclick="openLight(this.src)">
+<figcaption class="img-poem">حصان أسود أصيل — عيناه تحكي سنين من الحرية.</figcaption>
+</figure>
+
+<figure>
+<img src="https://images.unsplash.com/photo-1499346030926-9a72daac6c63?q=80&w=1200&auto=format&fit=crop" alt="ورود" onclick="openLight(this.src)">
+<figcaption class="img-poem">زهرة وحيدة — تذكير بأن البساطة تكفي.</figcaption>
+</figure>
+
+<figure>
+<img src="https://images.unsplash.com/photo-1508609349937-5ec4ae374ebf?q=80&w=1200&auto=format&fit=crop" alt="مطر" onclick="openLight(this.src)">
+<figcaption class="img-poem">مطر خفيف على سقف الخشب — كل قطرة تُعيد ترتيب الذكريات.</figcaption>
+</figure>
+
+<figure>
+<img src="https://images.unsplash.com/photo-1526481280698-8d3b9b1a7b2b?q=80&w=1200&auto=format&fit=crop" alt="صيد" onclick="openLight(this.src)">
+<figcaption class="img-poem">لحظة صيد عند الغسق — هدوء يصنعه الصبر.</figcaption>
+</figure>
+
+<figure>
+<img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1200&auto=format&fit=crop" alt="بحر" onclick="openLight(this.src)">
+<figcaption class="img-poem">أفق البحر الطويل — دعوة للرحيل بلطف.</figcaption>
+</figure>
+</div>
+</section>
+
+<!-- Thoughts -->
+<section id="thoughts" class="full" style="margin-top:14px">
+<div class="section-title"><h2>خواطري</h2></div>
+<div class="thought">أكتب لأعيد ترتيب الأيام. في سطور قصيرة، أترك بعضي هناك — بين شجرة وبحر — حتى أعود أقوى.</div>
+<div class="thought">كلما هبّت الريح من جهة البحر، وجدتُ في رنينها باسماً قديمًا يحثني على البقاء هادئة.</div>
+<div class="thought">أحبُّ أن أقف قرب الحصان، أراقب خصلاته تتبع النسيم، وأحس أن العالم يتساوى معي في نبضه.</div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="full" style="margin-top:14px">
+<div class="section-title"><h2>تواصل</h2></div>
+<p style="color:var(--muted);margin-top:8px">إن رغبتِ بالمشاركة أو التعاون أو طلب مادة قابلة للطباعة، اتركي رسالة هنا.</p>
+
+<form onsubmit="handleContact(event)" style="margin-top:12px">
+<div class="contact-grid">
+<div><label>الاسم</label><input id="name" required placeholder="اسمك"></div>
+<div><label>البريد (اختياري)</label><input id="email" placeholder="email@example.com"></div>
+</div>
+<div style="margin-top:10px"><label>الرسالة</label><textarea id="message" placeholder="اكتبي لي رسالة..."></textarea></div>
+<div style="margin-top:12px;text-align:right">
+<button class="btn" type="submit">أرسل</button>
+<span id="sentMsg" style="display:none;color:var(--accent);margin-right:12px">تم الإرسال — شكرًا! ❤️</span>
+</div>
+</form>
+</section>
+
+<!-- final quote -->
+<section class="full" style="margin-top:14px;text-align:center">
+<blockquote style="margin:0;font-family:'Playfair Display',serif;font-size:18px;color:var(--accent);">
+"لكل روح تحب الهدوء، هناك عالم يليق بها... Soumia Ziani World."
+</blockquote>
+</section>
+
+</div>
+
+<!-- aside column -->
+<aside class="card" style="height:fit-content">
+<h3>معرض سريع</h3>
+<p style="color:var(--muted)">اضغطي على أي صورة لعرضها بحجم أكبر.</p>
+
+<div class="gallery" aria-hidden>
+<figure>
+<img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=800&auto=format&fit=crop" alt="بيت خشبي" onclick="openLight(this.src)">
+<figcaption class="caption">بيت خشبي يهمس بالهدوء</figcaption>
+</figure>
+<figure>
+<img src="https://images.unsplash.com/photo-1499346030926-9a72daac6c63?q=80&w=800&auto=format&fit=crop" alt="ورود" onclick="openLight(this.src)">
+<figcaption class="caption">زهرة تحت ضوء ناعم</figcaption>
+</figure>
+<figure>
+<img src="https://images.unsplash.com/photo-1504215680853-026ed2a45def?q=80&w=800&auto=format&fit=crop" alt="حصان" onclick="openLight(this.src)">
+<figcaption class="caption">عين الحصان — أسرار لا تُقال</figcaption>
+</figure>
+</div>
+
+<div style="margin-top:12px;text-align:center">
+<a class="btn" href="#gallery" onclick="goTo(event,'gallery')">شاهد المعرض الكامل</a>
+</div>
+
+<div style="margin-top:12px" class="card">
+<h4 style="margin:0">روابط مفيدة</h4>
+<p style="color:var(--muted);margin-top:8px;font-size:13px">نصيحة: عند رفع الموقع لاحقًا، استعملي صور مضغوطة (webp أو jpg مضغوط) لتحسني السرعة. يمكنني أقدملك ملف تعليمات للرفع مجانًا.</p>
+</div>
+</aside>
+
+</div> <!-- end cols -->
+
+<footer>
+<div style="max-width:var(--maxw);margin:0 auto">
+<p style="margin:0"><strong>Soumia Ziani World</strong> — تصميم وكتابة: سومي. © 2025</p>
+</div>
+</footer>
+
+</div> <!-- end wrap -->
+
+<!-- lightbox -->
+<div id="lightbox" class="lightbox" onclick="closeLight()">
+<div class="close-x" onclick="closeLight();event.stopPropagation()">✕</div>
+<img id="lightImg" src="" alt="expanded image" onclick="event.stopPropagation()" />
+</div>
+
+<script>
+// Smooth navigation to anchors (single-page experience)
+function goTo(e, id){
+e.preventDefault();
+const el = document.getElementById(id);
+if(!el) return;
+el.scrollIntoView({behavior:'smooth', block:'start'});
+// update active class
+document.querySelectorAll('nav.top a').forEach(a => a.classList.remove('active'));
+e.currentTarget.classList.add('active');
+}
+
+// Lightbox
+function openLight(src){
+const lb = document.getElementById('lightbox');
+const img = document.getElementById('lightImg');
+img.src = src;
+lb.style.display = 'flex';
+}
+function closeLight(){
+const lb = document.getElementById('lightbox');
+lb.style.display = 'none';
+document.getElementById('lightImg').src = '';
+}
+
+// Contact form (local interaction)
+function handleContact(e){
+e.preventDefault();
+const name = document.getElementById('name').value.trim();
+const email = document.getElementById('email').value.trim();
+const message = document.getElementById('message').value.trim();
+// simple validation
+if(!name && !message){
+alert('المرجو ادخال اسمك ورسالة قصيرة.');
+return;
+}
+// show success (this is local; to send to email we can add Formspree or Netlify forms later)
+document.getElementById('sentMsg').style.display = 'inline';
+setTimeout(()=> document.getElementById('sentMsg').style.display = 'none', 4000);
+document.getElementById('name').value='';
+document.getElementById('email').value='';
+document.getElementById('message').value='';
+}
+
+// optional: keyboard Esc closes lightbox
+document.addEventListener('keydown', (ev) => {
+if(ev.key === 'Escape') closeLight();
+});
+</script>
+</body>
+</html>
